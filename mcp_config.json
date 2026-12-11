@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "mcp": {
+      "url": "https://mcp.afeleaks.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${AFELEAKS_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "AFELEAKS_API_KEY",
+          "title": "AFE Leaks API Key",
+          "description": "Your AFE Leaks MCP API key (starts with afe_). Generate or manage keys at afeleaks.com/api-login.",
+          "link": "https://afeleaks.com/api-login"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "afe-leaks",
+  "displayName": "AFE Leaks",
+  "version": "1.0.0",
+  "description": "US & Canadian (AB/BC) upstream oil & gas intelligence: proprietary AFE & Actual well costs, real-time D&C + Facilities well cost modeling, partner AFE repricing, oilfield cost indices, production, EUR/type curves, lease netbacks, and standardized SEC/XBRL financials.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Estimate the current D&C + Facilities cost for a 10,500' Wolfcamp A well in Reeves County on a 4-well pad",
+    "Benchmark Permian horizontal AFE vs Actual well costs by operator since 2024",
+    "Create a corporate profile comparing EQT, EXE, RRC, CNX, and AR with 2026 hedge books"
+  ],
+  "author": {
+    "name": "AFE Leaks Research and Consulting",
+    "url": "https://afeleaks.com"
+  },
+  "homepage": "https://afeleaks.com/api-documentation",
+  "repository": "https://github.com/AFE-Leaks-Org/afeleaks-plugin",
+  "license": "MIT",
+  "keywords": [
+    "oil-and-gas",
+    "upstream",
+    "energy",
+    "afe",
+    "well-costs",
+    "permian",
+    "xbrl",
+    "financials",
+    "mcp"
+  ]
+}
