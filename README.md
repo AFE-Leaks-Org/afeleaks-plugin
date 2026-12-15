@@ -11,9 +11,49 @@ Official **AFE Leaks** plugin for Google Antigravity (App, CLI, IDE extensions, 
     - *Canada — Alberta & British Columbia (6 tools)*: `search_canada_wells`, `lookup_canada_well`, `query_canada_production`, `query_canada_well_eur`, `query_canada_technical`, `query_canada_reservoirs`
     - *Account & Metering (1 free utility tool)*: `get_mcp_credit_balance`
   - **11 Read-Only MCP Resources** (free context: routing guide, dataset/schema catalogs, Canada guide, hybrid cost-calculator methodology, and credit usage rules)
-  - **5 Analyst Workflow Prompts** (`benchmark_or_estimate_afe`, `well_dossier`, `type_curve_eur_benchmark`, `corporate_profile_memo`, `permit_activity_report`)
+  - **6 Analyst Workflow Prompts** (`benchmark_or_estimate_afe`, `well_dossier`, `type_curve_eur_benchmark`, `corporate_profile_memo`, `permit_activity_report`, `audit_reserves_database`)
 - **Domain Skill (`using-afe-leaks-mcp` / `/using-afe-leaks-mcp`)**:
   - Enforces strict denominator, unit, dedupe, attribution, interactive engineering Q&A (`estimate_well_cost`), US-vs-Canada universe separation, and Tier-1 SEC provenance rules so agent answers stay free of silent truncation or unit errors.
+
+## Reserves diligence without uploading a database
+
+`audit_reserves_database` is a workflow prompt, not a hosted audit tool or
+file reader. The inventory above describes the coordinated release; check
+what your server actually lists. In Antigravity, Codex, Claude or another
+MCP client, select the prompt if available. Otherwise use the
+[skill instructions](skills/using-afe-leaks-mcp/SKILL.md#reserves-audit)
+in ordinary chat. The install commands below are for Antigravity only.
+
+- **Summary-only:** “Review a late-life PDP case with flat LOE/BOE. What
+  might be missing? No external queries.” Use only approved, de-identified
+  context. A useful finding is “Requires review: fixed monthly costs may
+  persist as volumes decline. Request a fixed/variable breakdown.” That's
+  not proof of understatement or a quantified PV-10 change.
+- **Optional local review:** On your own trusted machine, from a separate
+  `econ_modeler` checkout containing the companion, follow its Python setup
+  and run `python -m reserves_audit --help`. The plugin does not install or
+  run it. For normalized JSON, an example local command is
+  `python -m reserves_audit INPUT.json --output NEW.json --scenario BASE`.
+  Use an exact scenario and a fresh private output path. Native ARIES,
+  PHDWin, spreadsheets and statements require separate validated preparation;
+  don't pass them to this CLI. If unavailable, stay summary-only.
+- **Follow-up:** “For finding ID F-01, which period and denominator support
+  that comparison? What would resolve it?” Use a reviewed, redacted excerpt
+  with the same case and ID. Don't assume the server remembers a report.
+
+Never upload files or paste raw assumptions, identifiers, paths or deal
+names. Keep inputs and reports outside chat, logs, sync and Git. A remote
+agent is not your workstation. The AI provider may see chat, tool arguments
+and results; MCP receives prompt arguments and any tool requests. Use only
+generic prompt arguments. For no network use, work offline without MCP or
+hosted chat.
+
+Benchmarking is **opt-in**. Review the exact minimal public filters and
+approve the proposed calls first. Check `get_mcp_credit_balance` (free)
+before paid calls. Existing tools, subscription restrictions and credit
+rules apply; more pages or retries may cost more. Compare results locally.
+Corporate disclosures aren't property actuals; missing evidence isn't zero.
+No vendor parity or independent valuation is implied.
 
 ## Installation & Setup
 
