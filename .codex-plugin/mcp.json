@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "afe-leaks": {
+      "url": "https://mcp.afeleaks.com/mcp",
+      "bearer_token_env_var": "AFELEAKS_API_KEY"
+    }
+  }
+}

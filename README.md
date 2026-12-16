@@ -1,6 +1,6 @@
-# AFE Leaks Plugin for Google Antigravity
+# AFE Leaks Plugin for Codex, Claude Code and Google Antigravity
 
-Official **AFE Leaks** plugin for Google Antigravity (App, CLI, IDE extensions, and Remote Agents). Connects your AI agent to proprietary US upstream AFE & Actual well costs, real-time D&C + Facilities well cost modeling, partner AFE repricing, oilfield macro & unit-rate cost indices, US & Canadian (Alberta + British Columbia) well/production/EUR databases, lease-level price realization & netbacks, and standardized SEC/XBRL financials.
+Official **AFE Leaks** plugin for Codex, Claude Code and Google Antigravity. Connects your AI agent to proprietary US upstream AFE & Actual well costs, real-time D&C + Facilities well cost modeling, partner AFE repricing, oilfield macro & unit-rate cost indices, US & Canadian (Alberta + British Columbia) well/production/EUR databases, lease-level price realization & netbacks, and standardized SEC/XBRL financials.
 
 ## What's Bundled
 
@@ -12,7 +12,7 @@ Official **AFE Leaks** plugin for Google Antigravity (App, CLI, IDE extensions, 
     - *Account & Metering (1 free utility tool)*: `get_mcp_credit_balance`
   - **11 Read-Only MCP Resources** (free context: routing guide, dataset/schema catalogs, Canada guide, hybrid cost-calculator methodology, and credit usage rules)
   - **6 Analyst Workflow Prompts** (`benchmark_or_estimate_afe`, `well_dossier`, `type_curve_eur_benchmark`, `corporate_profile_memo`, `permit_activity_report`, `audit_reserves_database`)
-- **Domain Skill (`using-afe-leaks-mcp` / `/using-afe-leaks-mcp`)**:
+- **Domain Skill (`using-afe-leaks-mcp`)**:
   - Enforces strict denominator, unit, dedupe, attribution, interactive engineering Q&A (`estimate_well_cost`), US-vs-Canada universe separation, and Tier-1 SEC provenance rules so agent answers stay free of silent truncation or unit errors.
 
 ## Reserves diligence without uploading a database
@@ -22,7 +22,7 @@ file reader. The inventory above describes the coordinated release; check
 what your server actually lists. In Antigravity, Codex, Claude or another
 MCP client, select the prompt if available. Otherwise use the
 [skill instructions](skills/using-afe-leaks-mcp/SKILL.md#reserves-audit)
-in ordinary chat. The install commands below are for Antigravity only.
+in ordinary chat.
 
 - **Summary-only:** “Review a late-life PDP case with flat LOE/BOE. What
   might be missing? No external queries.” Use only approved, de-identified
@@ -57,7 +57,45 @@ No vendor parity or independent valuation is implied.
 
 ## Installation & Setup
 
-### From the Antigravity Marketplace (Once Published)
+Choose one client below. Each plugin bundles the hosted MCP connection and the same
+[research skill](skills/using-afe-leaks-mcp/SKILL.md). If you already have AFE Leaks
+configured separately, use the standalone skill option below or disable duplicate
+connections and skills before using the plugin.
+
+### Codex and Claude Code credentials
+
+Make your [AFE Leaks MCP API key](https://afeleaks.com/api-login) available as
+`AFELEAKS_API_KEY` in the environment that launches the client. Use the raw key
+without a Bearer prefix. Keep it out of chat, shell history and repository files.
+Restart the client after changing its environment.
+
+### Codex
+
+```sh
+codex plugin marketplace add AFE-Leaks-Org/afeleaks-plugin
+codex plugin add afe-leaks@afe-leaks-org
+codex mcp list
+```
+
+Check that `afe-leaks` is enabled. Start a new session and select the AFE Leaks
+skill from the skills menu.
+
+### Claude Code
+
+```sh
+claude plugin marketplace add AFE-Leaks-Org/afeleaks-plugin
+claude plugin install afe-leaks@afe-leaks-org
+claude plugin list
+```
+
+Start a new session, check the server in `/mcp` and invoke `/afe-leaks:using-afe-leaks-mcp`.
+These instructions target Claude Code. Adding a connector in Claude.ai is a separate setup.
+
+For either CLI, ask “Check my AFE Leaks credit balance” to verify authentication for free.
+
+### Google Antigravity
+
+#### From the Antigravity Marketplace (Once Published)
 
 ```bash
 agy plugin install afe-leaks@antigravity-plugins-partners
@@ -65,19 +103,30 @@ agy plugin install afe-leaks@antigravity-plugins-partners
 
 Or open `antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/afe-leaks` in the Antigravity App.
 
-### Direct Install from GitHub
+#### Direct Install from GitHub
 
 ```bash
 agy plugin install https://github.com/AFE-Leaks-Org/afeleaks-plugin
 ```
 
-### Configuring Your API Key
+#### Configuring Your API Key
 
 1. Log in at [afeleaks.com](https://afeleaks.com) and create an MCP API key (`afe_...`) at **[afeleaks.com/api-login](https://afeleaks.com/api-login)**.
 2. In Antigravity, open **Customizations > Installed > AFE Leaks** (or run `/plugin` in the CLI) and toggle the plugin on.
 3. Paste your `afe_...` key into the **AFE Leaks API Key** prompt.
 
 Full API and MCP documentation is available at **[afeleaks.com/api-documentation](https://afeleaks.com/api-documentation)**.
+
+### Codex skill only (existing MCP connection)
+
+With the [AFE Leaks MCP connection](https://afeleaks.com/api-documentation/) already configured, copy
+[`skills/using-afe-leaks-mcp/`](skills/using-afe-leaks-mcp/) into `~/.agents/skills/` for personal use
+or `.agents/skills/` in one project. Start a new session and select `$using-afe-leaks-mcp`.
+The skill provides instructions only. It does not configure credentials or connect to the server.
+
+If you already installed the [website companion](https://afeleaks.com/skills/afeleaks-mcp.md)
+as `afe-leaks-mcp`, choose one copy to avoid overlapping instructions.
+This bundle retains the Antigravity command name and additional reserves audit guidance.
 
 ## License
 
