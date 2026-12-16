@@ -79,6 +79,17 @@ agy plugin install https://github.com/AFE-Leaks-Org/afeleaks-plugin
 
 Full API and MCP documentation is available at **[afeleaks.com/api-documentation](https://afeleaks.com/api-documentation)**.
 
+### Use the skill in Codex
+
+With the [AFE Leaks MCP connection](https://afeleaks.com/api-documentation/) already configured, copy
+[`skills/using-afe-leaks-mcp/`](skills/using-afe-leaks-mcp/) into `~/.agents/skills/` for personal use
+or `.agents/skills/` in one project. Start a new session and select `$using-afe-leaks-mcp`.
+The skill provides instructions only. It does not configure credentials or connect to the server.
+
+If you already installed the [website companion](https://afeleaks.com/skills/afeleaks-mcp.md)
+as `afe-leaks-mcp`, choose one copy to avoid overlapping instructions.
+This bundle retains the Antigravity command name and additional reserves audit guidance.
+
 ## License
 
 This plugin configuration bundle is licensed under the [MIT License](./LICENSE). Access to the hosted AFE Leaks MCP API (`https://mcp.afeleaks.com`) and underlying proprietary datasets requires an active AFE Leaks subscription and is governed by the [AFE Leaks Terms of Service](https://afeleaks.com).
