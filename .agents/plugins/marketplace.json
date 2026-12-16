@@ -1,0 +1,17 @@
+{
+  "name": "afe-leaks-org",
+  "plugins": [
+    {
+      "name": "afe-leaks",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

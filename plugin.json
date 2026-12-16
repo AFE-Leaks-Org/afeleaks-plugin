@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "afe-leaks",
   "displayName": "AFE Leaks",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "US & Canadian (AB/BC) upstream oil & gas intelligence: proprietary AFE & Actual well costs, real-time D&C + Facilities well cost modeling, partner AFE repricing, oilfield cost indices, production, EUR/type curves, lease netbacks, and standardized SEC/XBRL financials.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

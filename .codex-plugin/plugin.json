@@ -1,0 +1,18 @@
+{
+  "name": "afe-leaks",
+  "version": "1.2.0",
+  "description": "US & Canadian (AB/BC) upstream oil & gas intelligence: proprietary AFE & Actual well costs, real-time D&C + Facilities well cost modeling, partner AFE repricing, oilfield cost indices, production, EUR/type curves, lease netbacks, and standardized SEC/XBRL financials.",
+  "author": {
+    "name": "AFE Leaks Research and Consulting",
+    "url": "https://afeleaks.com"
+  },
+  "homepage": "https://afeleaks.com/api-documentation",
+  "repository": "https://github.com/AFE-Leaks-Org/afeleaks-plugin",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.codex-plugin/mcp.json",
+  "interface": {
+    "displayName": "AFE Leaks",
+    "shortDescription": "Research upstream well costs, production and SEC financials."
+  }
+}
